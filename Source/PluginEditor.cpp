@@ -75,9 +75,11 @@ void DMCGKeyFinderAudioProcessorEditor::paint(
     g.setColour(juce::Colour(0xff91b9e9));
     g.setFont(13.0f);
 
-    g.drawCentredText(
-        "AUTOMATIC KEY & BPM ANALYSIS",
-        250, 295, 440, 20);
+    g.drawText(
+    "AUTOMATIC KEY & BPM ANALYSIS",
+    30, 295, 440, 20,
+    juce::Justification::centred,
+    false);
 }
 
 void DMCGKeyFinderAudioProcessorEditor::resized()
