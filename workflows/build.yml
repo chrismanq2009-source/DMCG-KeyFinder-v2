@@ -1,0 +1,27 @@
+
+name: Build DMCG KeyFinder
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure project
+        run: cmake -B build -S . -A x64
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target DMCGKeyFinder_VST3
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: DMCG-KeyFinder-VST3
+          path: build/DMCGKeyFinder_artefacts/Release/VST3/
