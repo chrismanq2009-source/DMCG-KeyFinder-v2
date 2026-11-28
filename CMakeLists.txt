@@ -36,3 +36,5 @@ target_link_libraries(DMCGKeyFinder PRIVATE
     juce::juce_audio_utils
     juce::juce_dsp
 )
+
+juce_generate_juce_header(DMCGKeyFinder)
